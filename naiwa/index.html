@@ -126,6 +126,45 @@
     #title .credit{font-size:12px;margin-top:4px}
     #creditBadge{right:10px;top:calc(10px + env(safe-area-inset-top));font-size:11.5px;padding:5px 9px}
   }
+  /* Landscape phones (wide but short): keep the middle of the screen clear.
+     Action bar hugs the very bottom, garage button moves up-right, touch
+     controls shrink to the edges. Portrait rules above are untouched. */
+  @media(orientation:landscape) and (max-height:499px){
+    #hint{display:none}
+    #title{left:8px;top:calc(8px + env(safe-area-inset-top));padding:6px 10px;max-width:44vw;border-radius:11px}
+    #title h1{font-size:13.5px;margin:0;display:inline}
+    #title .badge{font-size:10.5px;padding:1px 6px;margin-left:5px}
+    #title .credit{display:inline-block;margin:0 0 0 7px;font-size:10.5px}
+    #title p{display:none}
+    #title.expanded p{display:block;font-size:10.5px;margin-top:4px}
+    #creditBadge{right:calc(10px + env(safe-area-inset-right));top:calc(8px + env(safe-area-inset-top));font-size:11px;padding:4px 8px}
+    #gestureHint{top:calc(44px + env(safe-area-inset-top));padding:5px 10px;font-size:11.5px}
+    #toolbar{bottom:calc(6px + env(safe-area-inset-bottom));padding:5px;gap:5px}
+    #featureBar{bottom:calc(44px + env(safe-area-inset-bottom));padding:5px;gap:5px}
+    #toolbar button,#featureBar button{padding:5px 9px;font-size:11.5px;min-height:0}
+    #weatherSelect{padding:5px 24px 5px 10px;font-size:11.5px;min-height:0}
+    #status{font-size:11.5px;padding:6px 10px}
+    body.roaming #desktopHint,body.hybrid.roaming #desktopHint,body.desktop.roaming #desktopHint{display:none}
+    #roamExit{left:calc(10px + env(safe-area-inset-left));top:calc(8px + env(safe-area-inset-top));padding:7px 12px;font-size:12.5px}
+    #roamWeather{right:calc(10px + env(safe-area-inset-right));top:calc(40px + env(safe-area-inset-top));padding:5px 10px;font-size:11.5px}
+    #joystick{left:calc(14px + env(safe-area-inset-left));bottom:calc(12px + env(safe-area-inset-bottom));width:88px;height:88px}
+    #joystickKnob{width:40px;height:40px}
+    #joystickKnob::after{font-size:10px}
+    #jumpBtn{right:calc(14px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));width:60px;height:60px;font-size:15px}
+    #zoomSlider{left:calc(8px + env(safe-area-inset-left));top:44%;width:36px;height:min(148px,42vh);min-height:104px}
+    #zoomSlider .zoomSign{font-size:15px}
+    #zoomSlider .zoomPlus{top:5px}
+    #zoomSlider .zoomMinus{bottom:6px}
+    #zoomTrack{top:27px;bottom:27px;width:5px}
+    #zoomThumb{width:24px;height:24px}
+    #zoomThumb::after{width:10px;height:10px}
+    body.roaming #actionBar,body.desktop #actionBar{bottom:calc(6px + env(safe-area-inset-bottom));max-width:min(540px,calc(100vw - 248px));gap:4px;padding:4px;background:rgba(255,255,255,.55)}
+    #actionBar button{padding:5px 8px;font-size:11.5px;background:rgba(255,243,214,.82)}
+    #garageBtn,body.desktop #garageBtn{left:auto;right:calc(148px + env(safe-area-inset-right));top:calc(8px + env(safe-area-inset-top));bottom:auto;transform:none;padding:8px 14px;font-size:13px}
+    #fireBtn,body.desktop #fireBtn{right:calc(12px + env(safe-area-inset-right));bottom:calc(88px + env(safe-area-inset-bottom));width:72px;height:72px;font-size:15px}
+    body.roaming #status,body.desktop.roaming #status{bottom:calc(50px + env(safe-area-inset-bottom));max-width:calc(100vw - 268px)}
+    #naiwaBubble{font-size:12.5px;padding:5px 10px}
+  }
 </style>
 </head>
 <body>
