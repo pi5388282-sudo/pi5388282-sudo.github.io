@@ -178,7 +178,10 @@
     #joystickKnob{width:40px;height:40px}
     #joystickKnob::after{font-size:10px}
     #jumpBtn{right:calc(14px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));width:60px;height:60px;font-size:15px}
-    #zoomSlider{left:calc(8px + env(safe-area-inset-left));top:44%;width:36px;height:min(148px,42vh);min-height:104px}
+    /* Anchored below 换人物 (ends ~74px) and capped so it never reaches
+       the joystick (top = 100vh-100px), even in short landscape with
+       browser chrome (~260px tall): 80 + (100vh-190) <= 100vh-110. */
+    #zoomSlider{left:calc(8px + env(safe-area-inset-left));top:calc(80px + env(safe-area-inset-top));transform:none;width:36px;height:min(120px,calc(100vh - 190px));min-height:60px}
     #zoomSlider .zoomSign{font-size:15px}
     #zoomSlider .zoomPlus{top:5px}
     #zoomSlider .zoomMinus{bottom:6px}
@@ -188,12 +191,16 @@
     body.roaming #actionBar,body.desktop #actionBar{bottom:calc(6px + env(safe-area-inset-bottom));max-width:min(540px,calc(100vw - 248px));gap:4px;padding:4px;background:rgba(255,255,255,.55)}
     #actionBar button{padding:5px 8px;font-size:11.5px;background:rgba(255,243,214,.82)}
     #garageBtn,body.desktop #garageBtn{left:auto;right:calc(148px + env(safe-area-inset-right));top:calc(8px + env(safe-area-inset-top));bottom:auto;transform:none;padding:8px 14px;font-size:13px}
-    #vehicleBtn,body.desktop #vehicleBtn{left:auto;right:calc(148px + env(safe-area-inset-right));top:calc(8px + env(safe-area-inset-top));bottom:auto;transform:none;padding:8px 14px;font-size:13px}
+    /* body.driving selector required: the portrait driving rule
+       (top:96px;right:12px) outranks a bare #vehicleBtn here, which in
+       short landscape dropped 下车 onto the horn button. Top row, left of
+       the credit badge / weather button, clear of the horn below. */
+    #vehicleBtn,body.desktop #vehicleBtn,body.driving #vehicleBtn{left:auto;right:calc(148px + env(safe-area-inset-right));top:calc(8px + env(safe-area-inset-top));bottom:auto;transform:none;padding:8px 14px;font-size:13px}
     #hornBtn{right:calc(22px + env(safe-area-inset-right));bottom:calc(104px + env(safe-area-inset-bottom));width:50px;height:50px;font-size:13px}
     #throttleBtn{right:calc(14px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));width:76px;height:76px;font-size:16px}
     #brakeBtn{right:calc(118px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));width:58px;height:58px;font-size:12.5px}
     #fireBtn,body.desktop #fireBtn{right:calc(12px + env(safe-area-inset-right));bottom:calc(88px + env(safe-area-inset-bottom));width:72px;height:72px;font-size:15px}
-    body.roaming #status,body.desktop.roaming #status{bottom:calc(50px + env(safe-area-inset-bottom));max-width:calc(100vw - 268px)}
+    body.roaming #status,body.desktop.roaming #status{bottom:calc(50px + env(safe-area-inset-bottom));max-width:calc(100vw - 360px)}
     #naiwaBubble{font-size:12.5px;padding:5px 10px}
   }
 
