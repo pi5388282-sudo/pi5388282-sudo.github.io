@@ -277,6 +277,8 @@
             <button id="helpOpenBtn" class="startHelpBtn">玩法说明</button>
             <button id="updateOpenBtn" class="startHelpBtn">更新内容</button>
           </div>
+          <button id="checkUpdateBtn" class="startHelpBtn" hidden>检查更新</button>
+          <div id="checkUpdateMsg" style="font-size:14px;color:#567;min-height:20px"></div>
         </div>
       </div>
     </div>
@@ -294,6 +296,7 @@
       <!--CHANGELOG_START-->
       <div class="updateDate">2026年12月24日</div>
       <ul class="updateList">
+        <li><b>安卓版加“检查更新”</b>：开始界面点一下就能更新到最新版，不用重装。</li>
         <li><b>修复教学楼被炸不塌</b>：五种炸法教学楼都会跟着塌/化灰/被掀走，重置后恢复原样。</li>
         <li><b>小浣熊新动作“扎口”</b>：躺在地上双脚一直抖，喊着扎口，带原声。</li>
         <li><b>教学楼落地了</b>：整栋楼补上台基，不再悬空；东西两侧门从里面看也是真正的门，楼梯间清空。</li>
@@ -4650,6 +4653,20 @@ three/build/three.module.js:
   var hb=document.getElementById('helpBtn');
   if(hb)hb.addEventListener('click',function(){s.style.display='grid';void s.offsetWidth;s.classList.remove('hide');s.classList.remove('update');s.classList.add('help');});
   document.addEventListener('keydown',function(e){if(e.key==='Enter'&&s.style.display!=='none'&&!b.disabled)close();});
+  // 安卓壳内才显示检查更新（网页版刷新就是最新版）
+  var cu=document.getElementById('checkUpdateBtn'),cm=document.getElementById('checkUpdateMsg');
+  if(window.MacunShell&&window.MacunShell.checkUpdate){
+    cu.hidden=false;
+    cu.addEventListener('click',function(){
+      cu.disabled=true;cu.textContent='检查中…';cm.textContent='正在连接服务器检查新版…';
+      try{window.MacunShell.checkUpdate();}catch(e){cu.disabled=false;cu.textContent='检查更新';cm.textContent='检查失败，请重试。';}
+    });
+    window.__macunUpdateResult=function(r){
+      if(r==='latest'){cu.disabled=false;cu.textContent='检查更新';cm.textContent='已经是最新版啦。';}
+      else if(r==='updated'){cu.textContent='更新完成';cm.textContent='发现新版，已下载，正在进入新版…';}
+      else{cu.disabled=false;cu.textContent='检查更新';cm.textContent='更新失败，网络连不上服务器，先玩当前版，换个网络再试。';}
+    };
+  }
 })();
 </script>
 </body>
