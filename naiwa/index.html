@@ -222,9 +222,16 @@
   #startBtn:disabled{background:#9aa7ad;box-shadow:none;cursor:wait}
   .startHelpBtn{width:min(320px,100%);padding:13px;font-size:16px;font-weight:800;background:#fff3d6;color:#7a5200;border:1.5px solid #f0c96a;border-radius:999px}
   .startHelpBtn:hover{background:#ffe9b8;color:#7a5200}
-  #helpView{display:none;text-align:left}
-  #startScreen.help #mainView{display:none}
+  .startSubBtns{display:grid;grid-template-columns:1fr 1fr;gap:11px;width:min(320px,100%)}
+  .startSubBtns .startHelpBtn{width:100%}
+  #helpView,#updateView{display:none;text-align:left}
+  #startScreen.help #mainView,#startScreen.update #mainView{display:none}
   #startScreen.help #helpView{display:block}
+  #startScreen.update #updateView{display:block}
+  .updateDate{font-size:15px;font-weight:900;color:#2d8a57;margin:14px 0 5px;letter-spacing:.04em}
+  .updateDate:first-of-type{margin-top:4px}
+  .updateList{margin:0;padding-left:20px;font-size:14px;line-height:1.66;color:#33536b}
+  .updateList b{color:#17324a}
   .helpTitle{text-align:center;font-size:22px;margin:2px 0 9px;color:#17324a;letter-spacing:.05em}
   .helpList{margin:0;padding-left:20px;font-size:14px;line-height:1.66;color:#33536b}
   .helpList b{color:#17324a}
@@ -241,8 +248,10 @@
     .helpTitle{font-size:20px;margin-bottom:7px}
     .helpList{columns:2;column-gap:30px;font-size:13.5px;line-height:1.62}
     .helpEnd{font-size:18px;margin:10px 0 10px}
-    #helpView .startBtns{grid-template-columns:1fr 1fr;justify-items:center}
-    #helpView .startHelpBtn{width:min(260px,100%)}
+    #helpView .startBtns,#updateView .startBtns{grid-template-columns:1fr 1fr;justify-items:center}
+    #helpView .startHelpBtn,#updateView .startHelpBtn{width:min(260px,100%)}
+    .startSubBtns{width:270px}
+    .updateList{font-size:13.5px;line-height:1.62}
   }
 </style>
 </head>
@@ -264,17 +273,49 @@
         <div class="startCredit">由九八班 pcy 制作</div>
         <div class="startBtns">
           <button id="startBtn" disabled>正在搭建校园…</button>
-          <button id="helpOpenBtn" class="startHelpBtn">玩法说明</button>
+          <div class="startSubBtns">
+            <button id="helpOpenBtn" class="startHelpBtn">玩法说明</button>
+            <button id="updateOpenBtn" class="startHelpBtn">更新内容</button>
+          </div>
         </div>
       </div>
     </div>
     <div id="helpView">
       <h2 class="helpTitle">玩法说明</h2>
       <ul class="helpList"><li><b>看全景</b>：单指拖动旋转，双指缩放/平移，双击回全景；底部按钮可切换操场、主楼、庭院、校门视角。</li><li><b>三人物漫游</b>：点“进入校园”，奶蛙、塔菲、小浣熊（直立行走、穿白袜）轮流上场，点左上角“换人物”按钮循环切换（电脑端按 Tab 或 C），位置和视角不中断；左摇杆移动（推满跑起来），滑屏转视角，右侧跳跃键，左侧滑条调镜头远近；电脑端用 WASD 移动、空格跳。</li><li><b>动作栏</b>：每个人的动作不一样，奶蛙打招呼、仰卧起坐、以下犯上、捧腹大笑、躺平；塔菲打招呼、转圈圈、蹦蹦跳跳、比心、躺平；小浣熊洗脸搓手、抱尾巴、翻滚、探头张望、趴平。</li><li><b>天气与同学</b>：天气菜单切换晴天、阴天、下雨、下雪、黄昏、夜晚；点“添加同学”，同学们会在校园里散步。</li><li><b>炸学校</b>：一键炸碎、核弹炸碎、恶龙来袭、C4·迦楼罗（粘土人偶化灰）、神罗天征（斥力推成巨坑）随便玩；但有同学在校时不能炸，先点“同学消失”。炸完点“一键重置”恢复原样。</li><li><b>骑电动车</b>：校门口停着三辆电动车（浅蓝复古、白黑、全黑），走近点“骑车”上车，右边按住“油门”加速、松开减速，“刹车”刹车倒车，左摇杆左右转向、往后拉翘头（前轮离地，翘太久会自己落回）、前推压头，点“喇叭”按喇叭，点“下车”停车；电脑端按 E 上下车、W 油门、S 刹车倒车、A/D 转向、Shift 或 ↓ 翘头。骑行时换人物不停车，有同学在校也不会撞到他们。</li><li><b>火箭筒</b>：只有奶蛙能用，漫游时点动作栏“火箭筒”扛起，准星对准目标点“发射”，射哪炸哪；再点一次收起。有同学在校或有人漫游时，五种炸法都会锁死。</li><li><b>进教学楼</b>：漫游走到教学楼绿色拱门正门前，正门玻璃门敞开着，直接走进去（也可以点“进教学楼”或按 E 自动走入）：一共四层，走廊一条直通，每层四间教室（都有前门和后门）、三个楼梯和一个大卫生间（走廊里有大吊牌，往西走），楼梯能走上四楼；教室里有黑板、希沃屏和课桌椅，窗户能看到外面。室内右上角可切换第一人称/第三人称，滑屏转视角。电动车不能骑进去，先在门口下车。</li><li><b>小彩蛋</b>：三个人物走到食堂东侧车库前，都可以打开卷帘门，里面有惊喜。</li></ul>
-      <div class="helpEnd">玩得开心</div>
       <div class="startBtns">
         <button id="helpStartBtn" class="startHelpBtn">开始游戏</button>
         <button id="helpBackBtn" class="startHelpBtn">返回</button>
+      </div>
+    </div>
+    <div id="updateView">
+      <h2 class="helpTitle">更新内容</h2>
+      <!-- 更新日志：新一轮更新往最上面加一个日期段，另一版文案同步改 -->
+      <!--CHANGELOG_START-->
+      <div class="updateDate">2026年12月24日</div>
+      <ul class="updateList">
+        <li><b>小浣熊新动作“扎口”</b>：躺在地上双脚一直抖，喊着扎口，带原声。</li>
+        <li><b>教学楼落地了</b>：整栋楼补上台基，不再悬空；东西两侧门从里面看也是真正的门，楼梯间清空。</li>
+        <li><b>第一人称常驻</b>：室外、室内、骑车时都能切换，骑车摇杆前拉不再抖一下。</li>
+        <li><b>室内地板墙砖优化</b>：砖面放大、砖缝变浅，移动时没那么闪了。</li>
+      </ul>
+      <div class="updateDate">2026年12月23日</div>
+      <ul class="updateList">
+        <li><b>教学楼可以进去了</b>：正门直接走进去，四层楼、每层四间教室、三个楼梯直通四楼，还有大卫生间。（由于做真实室内场景太难太麻烦，之后只会更新食堂的室内场景）</li>
+        <li><b>校门口三辆电动车</b>：能骑，右边油门、摇杆往后拉翘头，电脑端 WASD 加 Shift 翘头。</li>
+        <li><b>三个人物轮流漫游</b>：奶蛙、塔菲、小浣熊点“换人物”切换，位置视角不中断。</li>
+        <li><b>新增两种炸法</b>：C4·迦楼罗化灰、神罗天征把学校推成巨坑。</li>
+        <li><b>开始界面</b>：加了校徽、开始游戏和玩法说明。</li>
+      </ul>
+      <div class="updateDate">更早</div>
+      <ul class="updateList">
+        <li>飞机、核弹、恶龙三种炸法，六种天气，添加同学在校园里散步。</li>
+        <li>爆炸优化过，炸的时候不卡，画面保持清晰。</li>
+      </ul>
+      <!--CHANGELOG_END-->
+      <div class="startBtns">
+        <button id="updateStartBtn" class="startHelpBtn">开始游戏</button>
+        <button id="updateBackBtn" class="startHelpBtn">返回</button>
       </div>
     </div>
   </div>
@@ -4599,11 +4640,14 @@ three/build/three.module.js:
     var g=document.getElementById('gestureHint');
     if(g&&!document.body.classList.contains('roaming')){g.classList.add('show');setTimeout(function(){g.classList.remove('show');},3600);}}
   b.addEventListener('click',close);
-  document.getElementById('helpOpenBtn').addEventListener('click',function(){s.classList.add('help');});
+  document.getElementById('helpOpenBtn').addEventListener('click',function(){s.classList.remove('update');s.classList.add('help');});
   document.getElementById('helpBackBtn').addEventListener('click',function(){s.classList.remove('help');});
   document.getElementById('helpStartBtn').addEventListener('click',close);
+  document.getElementById('updateOpenBtn').addEventListener('click',function(){s.classList.remove('help');s.classList.add('update');});
+  document.getElementById('updateBackBtn').addEventListener('click',function(){s.classList.remove('update');});
+  document.getElementById('updateStartBtn').addEventListener('click',close);
   var hb=document.getElementById('helpBtn');
-  if(hb)hb.addEventListener('click',function(){s.style.display='grid';void s.offsetWidth;s.classList.remove('hide');s.classList.add('help');});
+  if(hb)hb.addEventListener('click',function(){s.style.display='grid';void s.offsetWidth;s.classList.remove('hide');s.classList.remove('update');s.classList.add('help');});
   document.addEventListener('keydown',function(e){if(e.key==='Enter'&&s.style.display!=='none'&&!b.disabled)close();});
 })();
 </script>
