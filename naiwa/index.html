@@ -106,18 +106,22 @@
   #fireReload{position:absolute;left:0;bottom:0;height:7px;width:100%;background:#ffd54f;transform-origin:left;transform:scaleX(0)}
   #jetpackBtn{background:linear-gradient(180deg,#ff8a3c,#e65100);color:#fff}
   #jetpackBtn.playing{box-shadow:0 0 0 2px #fff inset,0 0 12px rgba(230,81,0,.85)}
-  .jetBtn{position:absolute;z-index:6;right:calc(16px + env(safe-area-inset-right));bottom:calc(238px + env(safe-area-inset-bottom));width:92px;height:92px;border-radius:50%;color:#fff;font-size:18px;font-weight:900;pointer-events:auto;touch-action:none;display:none}
-  #jetUpBtn{background:radial-gradient(circle at 35% 30%,#ffb74d,#e65100 72%);box-shadow:0 10px 26px rgba(230,81,0,.55)}
-  #jetDownBtn{right:calc(120px + env(safe-area-inset-right));bottom:calc(246px + env(safe-area-inset-bottom));width:68px;height:68px;font-size:15px;background:radial-gradient(circle at 35% 30%,#90caf9,#1565c0 72%);box-shadow:0 10px 26px rgba(21,101,192,.5)}
+  /* Jetpack controls: small + translucent, docked right above the action bar
+     so they never cover the character / centre view (user feedback 12-25).
+     Visual size small, ::after expands the touch hit area by 8px. */
+  .jetBtn{position:absolute;z-index:6;right:calc(12px + env(safe-area-inset-right));bottom:calc(212px + env(safe-area-inset-bottom));width:68px;height:68px;border-radius:50%;color:#fff;font-size:15px;font-weight:900;pointer-events:auto;touch-action:none;display:none;border:1.5px solid rgba(255,255,255,.55);text-shadow:0 1px 3px rgba(0,0,0,.5)}
+  .jetBtn::after{content:"";position:absolute;inset:-8px;border-radius:50%}
+  #jetUpBtn{background:radial-gradient(circle at 35% 30%,rgba(255,183,77,.82),rgba(230,81,0,.78) 72%);box-shadow:0 6px 18px rgba(230,81,0,.4)}
+  #jetDownBtn{right:calc(90px + env(safe-area-inset-right));bottom:calc(218px + env(safe-area-inset-bottom));width:56px;height:56px;font-size:13px;background:radial-gradient(circle at 35% 30%,rgba(144,202,249,.82),rgba(21,101,192,.78) 72%);box-shadow:0 6px 18px rgba(21,101,192,.38)}
   body.jetpack .jetBtn{display:block}
-  .jetBtn.held{transform:scale(.93);filter:brightness(1.18)}
-  body.desktop .jetBtn{bottom:calc(104px + env(safe-area-inset-bottom))}
-  body.desktop #jetDownBtn{bottom:calc(112px + env(safe-area-inset-bottom))}
-  #jetFuel{position:absolute;z-index:6;right:calc(16px + env(safe-area-inset-right));bottom:calc(342px + env(safe-area-inset-bottom));width:172px;height:16px;border-radius:999px;background:rgba(23,50,74,.55);border:1.5px solid rgba(255,255,255,.7);overflow:hidden;display:none;pointer-events:none}
+  .jetBtn.held{transform:scale(.93);filter:brightness(1.25)}
+  body.desktop .jetBtn{bottom:calc(92px + env(safe-area-inset-bottom))}
+  body.desktop #jetDownBtn{bottom:calc(98px + env(safe-area-inset-bottom))}
+  #jetFuel{position:absolute;z-index:6;right:calc(12px + env(safe-area-inset-right));bottom:calc(288px + env(safe-area-inset-bottom));width:128px;height:12px;border-radius:999px;background:rgba(23,50,74,.45);border:1.5px solid rgba(255,255,255,.55);overflow:hidden;display:none;pointer-events:none}
   body.jetpack #jetFuel{display:block}
-  #jetFuelFill{height:100%;width:100%;background:#2ecc71;transform-origin:left;border-radius:999px}
-  #jetFuel span{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:10.5px;font-weight:900;text-shadow:0 1px 2px rgba(0,0,0,.55);letter-spacing:.2em}
-  body.desktop #jetFuel{bottom:calc(208px + env(safe-area-inset-bottom))}
+  #jetFuelFill{height:100%;width:100%;background:rgba(46,204,113,.85);transform-origin:left;border-radius:999px}
+  #jetFuel span{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:9px;font-weight:900;text-shadow:0 1px 2px rgba(0,0,0,.55);letter-spacing:.2em}
+  body.desktop #jetFuel{bottom:calc(168px + env(safe-area-inset-bottom))}
   #crosshair{position:absolute;z-index:2;left:50%;top:50%;width:48px;height:48px;transform:translate(-50%,-50%);display:none;pointer-events:none}
   body.rocket #crosshair{display:block}
   #crosshair::before,#crosshair::after{content:"";position:absolute;background:rgba(255,255,255,.92);box-shadow:0 0 4px rgba(0,0,0,.55)}
@@ -219,10 +223,10 @@
     #throttleBtn{right:calc(14px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));width:76px;height:76px;font-size:16px}
     #brakeBtn{right:calc(118px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));width:58px;height:58px;font-size:12.5px}
     #fireBtn,body.desktop #fireBtn{right:calc(12px + env(safe-area-inset-right));bottom:calc(88px + env(safe-area-inset-bottom));width:72px;height:72px;font-size:15px}
-    .jetBtn,body.desktop .jetBtn{bottom:calc(88px + env(safe-area-inset-bottom));width:66px;height:66px;font-size:15px}
+    .jetBtn,body.desktop .jetBtn{bottom:calc(84px + env(safe-area-inset-bottom));width:60px;height:60px;font-size:14px}
     #jetUpBtn{right:calc(12px + env(safe-area-inset-right))}
-    #jetDownBtn{right:calc(88px + env(safe-area-inset-right));bottom:calc(92px + env(safe-area-inset-bottom));width:54px;height:54px;font-size:13px}
-    #jetFuel,body.desktop #jetFuel{right:calc(12px + env(safe-area-inset-right));bottom:calc(162px + env(safe-area-inset-bottom));width:132px;height:14px}
+    #jetDownBtn{right:calc(82px + env(safe-area-inset-right));bottom:calc(88px + env(safe-area-inset-bottom));width:50px;height:50px;font-size:12.5px}
+    #jetFuel,body.desktop #jetFuel{right:calc(12px + env(safe-area-inset-right));bottom:calc(150px + env(safe-area-inset-bottom));width:112px;height:11px}
     body.roaming #status,body.desktop.roaming #status{bottom:calc(50px + env(safe-area-inset-bottom));max-width:calc(100vw - 360px)}
     #naiwaBubble{font-size:12.5px;padding:5px 10px}
   }
@@ -302,7 +306,7 @@
     </div>
     <div id="helpView">
       <h2 class="helpTitle">玩法说明</h2>
-      <ul class="helpList"><li><b>看全景</b>：单指拖动旋转，双指缩放/平移，双击回全景；底部按钮可切换操场、主楼、庭院、校门视角。</li><li><b>三人物漫游</b>：点“进入校园”，奶蛙、塔菲、小浣熊（直立行走、穿白袜）轮流上场，点左上角“换人物”按钮循环切换（电脑端按 Tab 或 C），位置和视角不中断；左摇杆移动（推满跑起来），滑屏转视角，右侧跳跃键，左侧滑条调镜头远近；电脑端用 WASD 移动、空格跳。</li><li><b>动作栏</b>：每个人的动作不一样，奶蛙打招呼、仰卧起坐、以下犯上、捧腹大笑、躺平；塔菲打招呼、转圈圈、蹦蹦跳跳、比心、躺平；小浣熊洗脸搓手、抱尾巴、翻滚、探头张望、趴平。</li><li><b>天气与同学</b>：天气菜单切换晴天、阴天、下雨、下雪、黄昏、夜晚；点“添加同学”，同学们会在校园里散步。</li><li><b>炸学校</b>：一键炸碎、核弹炸碎、恶龙来袭、C4·迦楼罗（粘土人偶化灰）、神罗天征（斥力推成巨坑）随便玩；但有同学在校时不能炸，先点“同学消失”。炸完点“一键重置”恢复原样。</li><li><b>骑电动车</b>：校门口停着三辆电动车（浅蓝复古、白黑、全黑），走近点“骑车”上车，右边按住“油门”加速、松开减速，“刹车”刹车倒车，左摇杆左右转向、往后拉翘头（前轮离地，翘太久会自己落回）、前推压头，点“喇叭”按喇叭，点“下车”停车；电脑端按 E 上下车、W 油门、S 刹车倒车、A/D 转向、Shift 或 ↓ 翘头。骑行时换人物不停车，有同学在校也不会撞到他们。</li><li><b>火箭筒</b>：只有奶蛙能用，漫游时点动作栏“火箭筒”扛起，准星对准目标点“发射”，射哪炸哪；再点一次收起。有同学在校或有人漫游时，五种炸法都会锁死。</li><li><b>进教学楼</b>：漫游走到教学楼绿色拱门正门前，正门玻璃门敞开着，直接走进去（也可以点“进教学楼”或按 E 自动走入）：一共四层，走廊一条直通，每层四间教室（都有前门和后门）、三个楼梯和一个大卫生间（走廊里有大吊牌，往西走），楼梯能走上四楼；教室里有黑板、希沃屏和课桌椅，窗户能看到外面。室内右上角可切换第一人称/第三人称，滑屏转视角。电动车不能骑进去，先在门口下车。</li><li><b>进食堂</b>：漫游走到食堂南边正门，上台阶直接走进去（也可以点“进食堂”或按 E 自动走入，东边还有个东门）：一层大食堂大厅，北边一排打饭窗口、后面是后厨，成排餐桌椅随便坐，东边是餐具回收和洗手处；白色墙壁白色地板，室内可切第一人称/第三人称，电动车不能骑进去，先在门口下车。</li><li><b>喷气背包</b>：三个人物都能用，漫游时点动作栏“喷气背包”背上双筒背包，按住右边大“喷射”按钮起飞（电脑端按住空格），左摇杆在空中移动、滑屏转方向，松开慢慢飘下来，按住“下降”（电脑端 Ctrl）快速下落。燃料条在右边，落地一会儿就回满，燃料用完也会慢慢飘落不会摔。能飞上教学楼、食堂和各栋楼的屋顶站着看风景，也能绕学校飞一圈。室内天花板太低不能喷射，先出去再飞；骑车时不能用，先下车。再点一次收起背包。</li><li><b>小彩蛋</b>：三个人物走到食堂东侧车库前，都可以打开卷帘门，里面有惊喜。</li></ul>
+      <ul class="helpList"><li><b>看全景</b>：单指拖动旋转，双指缩放/平移，双击回全景；底部按钮可切换操场、主楼、庭院、校门视角。</li><li><b>三人物漫游</b>：点“进入校园”，奶蛙、塔菲、小浣熊（直立行走、穿白袜）轮流上场，点左上角“换人物”按钮循环切换（电脑端按 Tab 或 C），位置和视角不中断；左摇杆移动（推满跑起来），滑屏转视角，右侧跳跃键，左侧滑条调镜头远近；电脑端用 WASD 移动、空格跳。</li><li><b>动作栏</b>：每个人的动作不一样，奶蛙打招呼、仰卧起坐、以下犯上、捧腹大笑、躺平；塔菲打招呼、转圈圈、蹦蹦跳跳、比心、躺平；小浣熊洗脸搓手、抱尾巴、翻滚、探头张望、趴平。</li><li><b>天气与同学</b>：天气菜单切换晴天、阴天、下雨、下雪、黄昏、夜晚；点“添加同学”，同学们会在校园里散步。</li><li><b>炸学校</b>：一键炸碎、核弹炸碎、恶龙来袭、C4·迦楼罗（粘土人偶化灰）、神罗天征（斥力推成巨坑）随便玩；但有同学在校时不能炸，先点“同学消失”。炸完点“一键重置”恢复原样。</li><li><b>骑电动车</b>：校门口停着三辆电动车（浅蓝复古、白黑、全黑），走近点“骑车”上车，右边按住“油门”加速、松开减速，“刹车”刹车倒车，左摇杆左右转向、往后拉翘头（前轮离地，翘太久会自己落回）、前推压头，点“喇叭”按喇叭，点“下车”停车；电脑端按 E 上下车、W 油门、S 刹车倒车、A/D 转向、Shift 或 ↓ 翘头。骑行时换人物不停车，有同学在校也不会撞到他们。</li><li><b>火箭筒</b>：只有奶蛙能用，漫游时点动作栏“火箭筒”扛起，准星对准目标点“发射”，射哪炸哪；再点一次收起。有同学在校或有人漫游时，五种炸法都会锁死。</li><li><b>进教学楼</b>：漫游走到教学楼绿色拱门正门前，正门玻璃门敞开着，直接走进去（也可以点“进教学楼”或按 E 自动走入）：一共四层，走廊一条直通，每层四间教室（都有前门和后门）、三个楼梯和一个大卫生间（走廊里有大吊牌，往西走），楼梯能走上四楼；教室里有黑板、希沃屏和课桌椅，窗户能看到外面。室内右上角可切换第一人称/第三人称，滑屏转视角。电动车不能骑进去，先在门口下车。</li><li><b>进食堂</b>：漫游走到食堂南边正门，上台阶直接走进去（也可以点“进食堂”或按 E 自动走入，东边还有个东门）：一层大食堂大厅，北边一排打饭窗口、后面是后厨，成排餐桌椅随便坐，东边是餐具回收和洗手处；白色墙壁白色地板，室内可切第一人称/第三人称，电动车不能骑进去，先在门口下车。</li><li><b>喷气背包</b>：三个人物都能用，漫游时点动作栏“喷气背包”背上双筒背包，按住右边“喷射”按钮起飞（电脑端按住空格），左摇杆在空中移动、滑屏转方向，松开慢慢飘下来，按住“下降”（电脑端 Ctrl）快速下落。燃料条在右边，落地一会儿就回满，燃料用完也会慢慢飘落不会摔。能飞上教学楼、食堂和各栋楼的屋顶站着看风景，也能绕学校飞一圈。室内天花板太低不能喷射，先出去再飞；骑车时不能用，先下车。再点一次收起背包。</li><li><b>小彩蛋</b>：三个人物走到食堂东侧车库前，都可以打开卷帘门，里面有惊喜。</li></ul>
       <div class="startBtns">
         <button id="helpStartBtn" class="startHelpBtn">开始游戏</button>
         <button id="helpBackBtn" class="startHelpBtn">返回</button>
@@ -315,6 +319,7 @@
       <div class="updateDate">2026年12月25日</div>
       <ul class="updateList">
         <li><b>喷气背包</b>：三个人物都能背，按住“喷射”飞上天，松开缓降，还能落到各栋楼屋顶上站着。燃料落地快速回满，用完慢慢飘落。</li>
+        <li>喷气背包按钮缩小不挡视野。</li>
       </ul>
       <div class="updateDate">2026年12月24日</div>
       <ul class="updateList">
